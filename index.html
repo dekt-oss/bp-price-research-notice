@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>병원 구매정보 도우미</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 40px 16px; text-align: center; color: #222; background: #fff; }
+  a { display: inline-block; margin-top: 16px; padding: 12px 20px; background: #1565c0; color: #fff; border-radius: 8px; text-decoration: none; }
+  p { color: #666; }
+</style>
+</head>
+<body>
+<h1>병원 구매정보 도우미로 이동 중…</h1>
+<p id="msg">잠시만 기다려 주세요.</p>
+<a id="go" href="#" hidden>바로 이동하기</a>
+<script>
+// current-url.txt 는 PC 의 start.ps1 이 터널 주소가 바뀔 때마다 갱신해 push 한다. ?t= 로 캐시를 피한다.
+fetch("current-url.txt?t=" + Date.now(), { cache: "no-store" })
+  .then(r => r.text())
+  .then(t => {
+    const url = t.trim();
+    if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(url)) throw new Error("bad url");
+    const a = document.getElementById("go");
+    a.href = url; a.hidden = false;
+    location.replace(url);
+  })
+  .catch(() => { document.getElementById("msg").textContent = "주소를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요."; });
+</script>
+</body>
+</html>
